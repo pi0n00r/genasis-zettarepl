@@ -1,3 +1,6 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:Project=genasis
+# AI-NOTICE:Modification=Describe missing replication API without a vendor identity assumption
 # -*- coding=utf-8 -*-
 import io
 import json
@@ -59,8 +62,8 @@ class EncryptionContext:
             except ExecException as e:
                 if e.returncode == 127:  # sh: midclt: not found
                     raise ReplicationError(
-                        'Replication is configured to store target system dataset encryption key in the TrueNAS '
-                        'database, but target system is not a TrueNAS system. Please, use different target dataset '
+                        'Replication is configured to store the target dataset encryption key in the appliance '
+                        'database, but the target does not provide the required midclt command. Use different target dataset '
                         'encryption settings.'
                     ) from None
 
